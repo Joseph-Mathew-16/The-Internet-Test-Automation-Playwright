@@ -1,0 +1,17 @@
+{
+  "name": "the-internet-test-automation-playwright",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "allure": "^3.34.1",
+    "allure-playwright": "^3.16.0",
+    "eslint": "^10.17.0",
+    "typescript": "^7.0.2"
+  }
+}
