@@ -6,6 +6,7 @@
   "scripts": {
     "clean": "rimraf allure-report allure-results playwright-report test-results junit-results.xml",
     "test": "playwright test",
+    "playwright-report":"playwright show-report",
     "allure-report": "allure generate --clean & allure open"
   },
   "keywords": [],

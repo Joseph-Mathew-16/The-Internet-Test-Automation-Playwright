@@ -1,3 +1,4 @@
+import { test } from '@playwright/test';
 import { BasePage } from '../core/base.page';
 import { Locators, Roles } from '../locators/home.locators';
 
@@ -6,7 +7,10 @@ export class HomePage extends BasePage {
         await this.page.goto('/');
     }
 
-    async clickFormAuthenticationLink(): Promise<void> {
-        await this.page.getByRole(Roles.formAuthenticationLink.role, Roles.formAuthenticationLink.options).click({ "scroll": 'auto' });
+    async clickFormAuthenticationLink() {
+        await test.step('Click the Form Authentication link', async () => {
+            const role = Roles.formAuthenticationLink;
+            await this.page.getByRole(role.role, role.options).click();
+        });
     }
 }
