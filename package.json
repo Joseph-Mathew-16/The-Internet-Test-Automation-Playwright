@@ -1,13 +1,16 @@
 {
-  "name": "the-internet-test-automation-playwright",
+  "name": "saucedemo-test-automation-playwright",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
     "clean": "rimraf allure-report allure-results playwright-report test-results junit-results.xml",
     "test": "playwright test",
-    "playwright-report":"playwright show-report",
-    "allure-report": "allure generate --clean & allure open"
+    "report:playwright": "playwright show-report",
+    "report:allure": "allure generate --clean && allure open",
+    "report:all": "concurrently -k -n pw,allure \"npm:report:playwright\" \"npm:report:allure\"",
+    "all": "npm run clean && (playwright test || echo Tests failed - generating reports anyway) && npm run report:all",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "type": "commonjs",
@@ -25,7 +28,10 @@
     "@types/node": "^26.6.12",
     "allure": "^3.34.1",
     "allure-playwright": "^3.16.0",
-    "eslint": "^10.17.0",
-    "typescript": "^7.0.2"
+    "concurrently": "^10.1.0",
+    "csv-parse": "^7.0.3",
+    "rimraf": "^6.1.5",
+    "typescript": "^7.0.2",
+    "xlsx": "^0.18.5"
   }
 }

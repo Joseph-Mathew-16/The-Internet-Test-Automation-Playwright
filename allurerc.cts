@@ -4,7 +4,7 @@ const defineConfig: typeof import("allure").defineConfig = (config) => config;
 module.exports = defineConfig({
     /* https://allurereport.org/docs/v3/configure/#name 
     Name of the report */
-    name: "The Internet Allure Test Report",
+    name: "SauceDemo Allure Test Report",
 
     /* https://allurereport.org/docs/v3/configure/#output
     Specifies where the output of allure generate goes. */
@@ -29,11 +29,15 @@ module.exports = defineConfig({
     /* https://allurereport.org/docs/v3/configure/#groupby */
     // TODO: Revisit this after making some test cases.
 
+
     /* https://allurereport.org/docs/v3/configure/#defaultlabels
     Default labels for test cases. */
     defaultLabels: {
         "severity": "normal",
         "owner": "unassigned",
+        "epic": "Unassigned to an Epic",
+        "feature": "Unassigned to a Feature",
+        "story": "Unassigned to a Story",
         "tags": ["no tags"]
     },
 
@@ -43,42 +47,56 @@ module.exports = defineConfig({
             enabled: true,
             /* https://allurereport.org/docs/v3/configure/#common-options */
             options: {
-                reportName: "The Internet Awesome Test Report",
+                reportName: "SauceDemo Awesome Test Report",
                 layout: "split",
+                groupBy: ["epic", "feature", "story"],
+                singleFile: true,
             },
         },
         dashboard: {
             enabled: true,
             /* https://allurereport.org/docs/v3/configure/#dashboard-plugin */
             options: {
-                reportName: "The Internet Dashboard Test Report",
+                reportName: "SauceDemo Dashboard Test Report",
+                groupBy: ["epic", "feature", "story"],
             },
         },
         allure2: {
             enabled: true,
             /* https://allurereport.org/docs/v3/configure/#allure2-plugin */
             options: {
-                reportName: "The Internet Allure2 Test Report",
+                reportName: "SauceDemo Allure2 Test Report",
+                groupBy: ["epic", "feature", "story"],
+                singleFile: false,
             },
         },
         classic: {
             enabled: true,
             /* https://allurereport.org/docs/v3/configure/#classic-plugin */
             options: {
-                reportName: "The Internet Classic Test Report",
+                reportName: "SauceDemo Classic Test Report",
+                groupBy: ["epic", "feature", "story"],
+                singleFile: false,
             },
         },
         csv: {
             enabled: true,
             /* https://allurereport.org/docs/v3/configure/#csv-plugin */
             options: {
-                fileName: "The Internet CSV Test Report.csv",
+                fileName: "SauceDemo CSV Test Report.csv",
             },
         },
         log: {
             enabled: true,
             /* https://allurereport.org/docs/v3/configure/#log-plugin */
             options: {
+                groupBy: ["epic", "feature", "story"],
+            },
+        },
+        mail: {
+            options: {
+                title: "SauceDemo Mail Test Report",
+                filename: "SauceDemo-Mail-Test-Report.html",
             },
         },
     }
