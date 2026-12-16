@@ -93,13 +93,13 @@ module.exports = defineConfig({
                 groupBy: ["epic", "feature", "story"],
             },
         },
-        mail: {
-            enabled: false,
-            options: {
-                /* https://allurereport.org/docs/v3/configure/#mail-plugin */
-                title: "SauceDemo Mail Test Report",
-                filename: "SauceDemo-Mail-Test-Report.html",
-            },
-        },
+        // mail: {
+        //     enabled: false,
+        //     options: {
+        //         /* https://allurereport.org/docs/v3/configure/#mail-plugin */
+        //         title: "SauceDemo Mail Test Report",
+        //         filename: "SauceDemo-Mail-Test-Report.html",
+        //     },
+        // },
     }
 });
