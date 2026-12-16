@@ -50,7 +50,7 @@ module.exports = defineConfig({
                 reportName: "SauceDemo Awesome Test Report",
                 layout: "split",
                 groupBy: ["epic", "feature", "story"],
-                singleFile: true,
+                singleFile: false,
             },
         },
         dashboard: {
