@@ -94,7 +94,7 @@ module.exports = defineConfig({
             },
         },
         mail: {
-            enabled: true,
+            enabled: false,
             options: {
                 /* https://allurereport.org/docs/v3/configure/#mail-plugin */
                 title: "SauceDemo Mail Test Report",
