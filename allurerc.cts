@@ -87,14 +87,16 @@ module.exports = defineConfig({
             },
         },
         log: {
-            enabled: true,
+            enabled: false,
             /* https://allurereport.org/docs/v3/configure/#log-plugin */
             options: {
                 groupBy: ["epic", "feature", "story"],
             },
         },
         mail: {
+            enabled: true,
             options: {
+                /* https://allurereport.org/docs/v3/configure/#mail-plugin */
                 title: "SauceDemo Mail Test Report",
                 filename: "SauceDemo-Mail-Test-Report.html",
             },
